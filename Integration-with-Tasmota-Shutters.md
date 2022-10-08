@@ -5,6 +5,12 @@ Ensure tasmotaShutterIntegration is enabled in RFtxSMFY_CC1101.be.
 ```
 var tasmotaShutterIntegration = 1   # Create rules to make Tasmota Shutters generate Somfy commands.
 ```
+Build a custom Tasmota binary that includes both IR and Shutters.
+> Go to the excellent [TasmoCompiler](https://gitpod.io/#https://github.com/benzino77/tasmocompiler)<br>
+> Select features: ```ESP32: Generic```, Add: ```IR Support``` _(Shutters is included by default)_.<br>
+> Custom parameters: ```#define CODE_IMAGE_STR "custom-ir"```<br>
+> Download firmware.bin
+
 For each of the Blinds/Shutters, you need to configure two relays to unused GPIOs. In the Tasmota WebUI, go to Configuration > Configure Module, and set something like this:
 
 ![image](https://user-images.githubusercontent.com/18399286/194704956-8ba6e670-f78d-4bf7-aa54-30386042d936.png)
