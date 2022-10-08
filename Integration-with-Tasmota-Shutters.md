@@ -30,10 +30,10 @@ ShutterOpenDuration1 9.5
 ShutterCloseDuration1 8.5
 ```
 
-To do the whole job, consult the calibration instratctions and videos [here](https://tasmota.github.io/docs/Blinds-and-Shutters/#button-control).
+To do the job properly, consult the calibration instructions and videos [here](https://tasmota.github.io/docs/Blinds-and-Shutters/#button-control).
 
 ## How it works
-This uses the method described [here](https://github.com/GitHobi/Tasmota/wiki/Somfy-RTS-support-with-Tasmota#using-rules-to-control-blinds), except the rules are implemented in Berry rather than Tasmota rules.
+This uses the method described [here](https://github.com/GitHobi/Tasmota/wiki/Somfy-RTS-support-with-Tasmota#using-rules-to-control-blinds), except that the rules are implemented in Berry rather than Tasmota rules.
 
 Tasmota Shutter1 (in ShutterMode 1) uses relay1 for up and relay2 for down.
 When relay1 turns on, we need to send a Somfy up command.
