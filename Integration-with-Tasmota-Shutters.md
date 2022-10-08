@@ -1,22 +1,39 @@
 
+This documentation is very much work in progress.
+
+Ensure tasmotaShutterIntegration is enabled in RFtxSMFY_CC1101.be.
+```
+var tasmotaShutterIntegration = 1   # Create rules to make Tasmota Shutters generate Somfy commands.
+```
+For each of the Blinds/Shutters, you need to configure two relays to unused GPIOs. In the Tasmota WebUI, go to Configuration > Configure Module, and set something like this:
+
+![image](https://user-images.githubusercontent.com/18399286/194704956-8ba6e670-f78d-4bf7-aa54-30386042d936.png)
 
 ```
-    SetOption80 1
-    # Configure relay1 and relay2 - this seems to be required
-    ShutterRelay1 1     # optional/implied
-    ShutterMode1 1      # mode 1: relay1 = up, relay2 = down.
+SetOption80 1       # Enable Shutter mode.
 
-    mosquitto_pub -t cmnd/esp32-dev-01/ShutterOpen -m ''
-    mosquitto_pub -t cmnd/esp32-dev-01/ShutterPosition -m 50
-    mosquitto_pub -t cmnd/esp32-dev-01/ShutterClose -m ''
+ShutterRelay1 1     # Shutter1 will use relay1 and relay2.
+ShutterMode1 1      # Mode 1: relay1 = up, relay2 = down.
 
-    # Configure relay3 and relay4
-    ShutterRelay2 3     # Shutter2 will use relay 3 and 4, required
-    ShutterMode2 1
+# These commands should operate Shutter1
+ShutterOpen1
+ShutterPosition1 50
+ShutterClose1
+
+ShutterRelay2 3     # Shutter2 will use relay 3 and relay4.
+ShutterMode2 1      # Mode 1: relay3 = up, relay4 = down.
 ```
 
+You should now calibrate the shutter. At minimum, set the open and close times in seconds.
+```
+ShutterOpenDuration1 9.5
+ShutterCloseDuration1 8.5
+```
 
-This implements rules similar to https://github.com/GitHobi/Tasmota/wiki/Somfy-RTS-support-with-Tasmota#using-rules-to-control-blinds
+To do the whole job, consult the calibration instratctions and videos [here](https://tasmota.github.io/docs/Blinds-and-Shutters/#button-control).
+
+## How it works
+This uses the method described [here](https://github.com/GitHobi/Tasmota/wiki/Somfy-RTS-support-with-Tasmota#using-rules-to-control-blinds), except the rules are implemented in Berry rather than Tasmota rules.
 
 Tasmota Shutter1 (in ShutterMode 1) uses relay1 for up and relay2 for down.
 When relay1 turns on, we need to send a Somfy up command.
